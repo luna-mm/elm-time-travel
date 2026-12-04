@@ -47,6 +47,7 @@ type alias Model =
   , justFiredShot : Bool
   , asteroids : List GameObject
   , bullets : List GameObject
+  , shots : Int
   }
 
 initialState : Model
@@ -64,6 +65,7 @@ initialState =
   , justFiredShot = False
   , asteroids = []
   , bullets = []
+  , shots = 0
   }
 
 shipShape =
@@ -87,6 +89,7 @@ view computer model =
     ++ [model.ship      |> viewGameObject shipColor 1.0]
     ++ (model.asteroids |> List.map (viewGameObject asteroidColor 0.7))
     ++ (model.bullets   |> List.map (viewGameObject bulletColor 1.0))
+    ++ [ words white ("Shots: " ++ String.fromInt(model.shots)) |> move 0 (computer.screen.top - 10) ]
 
 viewGameObject : Color -> Float -> GameObject -> Shape
 viewGameObject color opacity obj =
@@ -111,6 +114,7 @@ shoot computer model =
     else
       { model
         | bullets = model.bullets ++ newBullet model
+        , shots = model.shots + 1
         , justFiredShot = True
       }
   else

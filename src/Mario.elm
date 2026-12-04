@@ -1,5 +1,5 @@
 --
--- The classic game of Asteroids, minus the pesky problem of dying.
+-- The classic game of Mario, minus the pesky problem of dying.
 -- 
 -- Author: Evan Czaplicki, with modifications by Paul Cantrell
 --         Based on https://elm-lang.org/examples/mario
